@@ -2,9 +2,9 @@ package com.revisao.dto;
 
 public class AlunoDTO {
     private String nome;
-    private String matricula;
+    private Long matricula;
 
-    public AlunoDTO(String nome, String matricula) {
+    public AlunoDTO(String nome, Long matricula) {
         this.nome = nome;
         this.matricula = matricula;
     }
@@ -17,11 +17,19 @@ public class AlunoDTO {
         this.nome = nome;
     }
 
-    public String getMatricula() {
+    public Long getMatricula() {
         return matricula;
     }
 
     public void setMatricula(String matricula) {
-        this.matricula = matricula;
+        this.matricula = Long.valueOf(matricula);
+    }
+
+    @Override
+    public String toString() {
+        return "AlunoDTO{" +
+                "nome= " + nome + '\'' +
+                "matricula= " + matricula +
+                "}";
     }
 }
